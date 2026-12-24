@@ -38,6 +38,11 @@ See [https://scholar.google.com/citations?user=pw3tOroAAAAJ&hl=en Google Scholar
   \p [https://arxiv.org/abs/2606.21683 arXiv] [https://openreview.net/forum?id=5waLUZpG7m OpenReview] [https://neurips.cc/media/PosterPDFs/NeurIPS%202026/155399.png?t=1796259067.786048 Poster]
 
 - *Preprint* 2026
+  \p *Minimax Optimal Coherent Imaging via Preconditioned Gradient Descent.*
+  \n Junren Chen, Hanyu Yang, Songbin Liu, Shirin Jalali, Arian Maleki.
+  \p [https://arxiv.org/abs/2612.14341 arXiv] [https://github.com/HanyuYang37/GD_CoherentImaging GitHub]
+
+- *Preprint* 2026
   \p *Instance Optimal Sparse Recovery from Nonlinear Observations: A Unified Framework.*
   \n Junren Chen, Arian Maleki.
   \p [https://arxiv.org/abs/2609.02120 arXiv] [../files/iop-supp.pdf Supplement] [../files/iop-is.pdf Slides]
