@@ -1,0 +1,126 @@
+.publications-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    margin-top: 2.1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--divider);
+}
+
+.publications-heading h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.publications-heading p {
+    margin: 0;
+    font-size: 90%;
+    color: var(--muted);
+}
+
+#publications h3 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2rem;
+    color: var(--heading);
+    font-size: 1.2em;
+}
+
+/* Leave the full line for the topic name on small screens. */
+@media (min-width: 35rem) {
+    #publications h3::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--divider);
+    }
+}
+
+/* Each jemdoc item has three paragraphs: venue/year, title/authors, resources. */
+#publications ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#publications li {
+    display: grid;
+    grid-template-columns: 4.9em minmax(0, 1fr);
+    column-gap: 1.5em;
+    align-items: baseline;
+    margin: 0;
+}
+
+#publications li + li {
+    margin-top: 1.05em;
+}
+
+#publications li > p {
+    margin: 0;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+#publications li > p:first-child {
+    grid-row: span 2;
+    color: var(--muted);
+    font-size: 90%;
+    white-space: nowrap;
+}
+
+#publications li > p:first-child > :is(abbr, b) {
+    display: block;
+    /* The label is nested in the year, so scale it back to 95% of body text. */
+    font-size: calc(1em * 95 / 90);
+    font-weight: var(--weight-semibold);
+}
+
+#publications abbr {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+/* Keep the alphabetical authorship note with the last surname. */
+#publications .nowrap {
+    white-space: nowrap;
+}
+
+/* Keep each separator in the gap and clip it at the start of a wrapped line. */
+#publications li > p:last-child {
+    --link-gap: 1.2em;
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--link-gap);
+    overflow: clip;
+    overflow-clip-margin: 3px;
+    font-size: 95%;
+}
+
+#publications a {
+    position: relative;
+}
+
+#publications a + a::before {
+    content: "·" / "";
+    position: absolute;
+    right: 100%;
+    width: var(--link-gap);
+    color: var(--muted);
+    text-align: center;
+    pointer-events: none;
+}
+
+@media (max-width: 640px) {
+    #publications li {
+        display: block;
+    }
+
+    #publications li > p:first-child > :is(abbr, b) {
+        display: inline;
+        margin-right: 0.2em;
+    }
+}

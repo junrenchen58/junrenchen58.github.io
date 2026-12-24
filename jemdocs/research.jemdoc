@@ -1,4 +1,5 @@
 # jemdoc: menu{MENU}{research.html}
+# jemdoc: addcss{css/publications.css}
 # jemdoc: title{Research | Junren Chen}
 == Research
 
@@ -7,110 +8,108 @@
 I am interested in high-dimensional statistics, nonconvex optimization, machine learning, mathematics of data, signal processing, randomized algorithm, and problems in related areas. My research seeks to understand the information-theoretic limits of and develop fast algorithms for specific problems. 
 
 
+~~~
+{}{raw}
+<div class="publications-heading">
+~~~
 == Selected Papers (by Topic)
 
 See [https://scholar.google.com/citations?user=pw3tOroAAAAJ&hl=en Google Scholar] for full list.
 
-=== Nonconvex Optimization
+~~~
+{}{raw}
+</div>
+<div id="publications">
+~~~
+=== Statistical Nonconvex Optimization
+- *Preprint* 2025
+  \p *Low-Rank Tensor Estimation from Nonlinear Observations: A Unified Framework.*
+  \n Junren Chen, Lijun Ding, Dong Xia, Ming Yuan.
+  \p [https://arxiv.org/abs/2510.16965 arXiv] [https://github.com/junrenchen58/Nonlinear-tensor-regression MATLAB] [../files/ntr-mds.pdf Slides]
 
+- {{<abbr title="Applied and Computational Harmonic Analysis" aria-label="Applied and Computational Harmonic Analysis">ACHA</abbr>}} 2027
+  \p *Optimal Quantized Compressed Sensing via Projected Gradient Descent.*
+  \n Junren Chen, Ming Yuan.
+  \p [https://www.sciencedirect.com/science/article/pii/S1063520326000941 Journal] [https://arxiv.org/abs/2407.04951 arXiv] [https://github.com/junrenchen58/optimal-qcs MATLAB]
 
+- {{<abbr title="Advances in Neural Information Processing Systems" aria-label="Advances in Neural Information Processing Systems">NeurIPS</abbr>}} 2026
+  \p *Finite-Sample Performance of Gradient Descent in Logistic Regression with Gaussian Design.*
+  \n Junren Chen, Arya Mazumdar.
+  \p [https://arxiv.org/abs/2606.21683 arXiv] [https://openreview.net/forum?id=5waLUZpG7m OpenReview] [https://neurips.cc/media/PosterPDFs/NeurIPS%202026/155399.png?t=1796259067.786048 Poster]
 
-- *Low-Rank Tensor Estimation from Nonlinear Observations: A Unified Framework.* 
-\n Junren Chen, Lijun Ding, Dong Xia, Ming Yuan. 
-\n /Preprint/, 2025. 
-\n {{[}}[https://arxiv.org/abs/2510.16965 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/Nonlinear-tensor-regression matlab]{{]}}~~{{[}}[../files/ntr-mds.pdf slide]{{]}}
+- *Preprint* 2026
+  \p *Instance Optimal Sparse Recovery from Nonlinear Observations: A Unified Framework.*
+  \n Junren Chen, Arian Maleki.
+  \p [https://arxiv.org/abs/2609.02120 arXiv] [../files/iop-supp.pdf Supplement] [../files/iop-is.pdf Slides]
 
+=== Quantization and Estimation
+- {{<abbr title="IEEE Transactions on Information Theory" aria-label="IEEE Transactions on Information Theory">TIT</abbr>}} 2023
+  \p *High Dimensional Statistical Estimation under Uniformly Dithered One-Bit Quantization.*
+  \n Junren Chen, Cheng-Long Wang, Michael K. Ng, Di Wang.
+  \p [https://ieeexplore.ieee.org/abstract/document/10098832 Journal] [https://arxiv.org/abs/2202.13157 arXiv]
 
+- {{<abbr title="IEEE Transactions on Information Theory" aria-label="IEEE Transactions on Information Theory">TIT</abbr>}} 2026
+  \p *One-Bit Phase Retrieval: Optimal Rates and Efficient Algorithms.*
+  \n Junren Chen, Ming Yuan.
+  \p [https://ieeexplore.ieee.org/document/11516279 Journal] [https://arxiv.org/abs/2405.04733 arXiv] [https://github.com/junrenchen58/one-bit-phase-retrieval MATLAB] [../files/1bpr-slide.pdf Slides]
 
-- *Instance Optimal Sparse Recovery from Nonlinear Observations: A Unified Framework.* 
-\n Junren Chen, Arian Maleki. 
-\n /Preprint/, 2026. 
-\n {{[}}[https://arxiv.org/abs/2609.02120 arxiv]{{]}}~~{{[}}[../files/iop-supp.pdf supp]{{]}}~~{{[}}[../files/iop-is.pdf slide]{{]}}
+- {{<abbr title="Applied and Computational Harmonic Analysis" aria-label="Applied and Computational Harmonic Analysis">ACHA</abbr>}} 2025
+  \p *A Parameter-Free Two-Bit Covariance Estimator with Improved Operator Norm Error Rate.*
+  \n Junren Chen, Michael K. Ng.
+  \p [https://www.sciencedirect.com/science/article/pii/S1063520325000284?dgcid=author Journal] [https://arxiv.org/abs/2308.16059 arXiv] [../files/2-bit-covariance.zip MATLAB]
 
+- *Preprint* 2026
+  \p *Robust Mean Estimation under Quantization.*
+  \n Pedro Abdalla, Junren {{<span class="nowrap">Chen. (α–β)</span>}}
+  \p [https://arxiv.org/abs/2601.07074 arXiv] [https://github.com/junrenchen58/one-bit-mean MATLAB]
 
-- *Optimal Quantized Compressed Sensing via Projected Gradient Descent.* \n Junren Chen, Ming Yuan. \n 
-/Applied and Computational Harmonic Analysis/, 2027.
-\n {{[}}[https://www.sciencedirect.com/science/article/pii/S1063520326000941 acha]{{]}}~~{{[}}[https://arxiv.org/abs/2407.04951 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/optimal-qcs matlab]{{]}}
-
-
-
-
-- *Finite-Sample Performance of Gradient Descent in Logistic Regression with Gaussian Design.* \n Junren Chen, Arya Mazumdar. \n  /Advances in Neural Information Processing Systems/ (NeurIPS), 2026.\n {{[}}[https://arxiv.org/abs/2606.21683 arxiv]{{]}}~~{{[}}[https://openreview.net/forum?id=5waLUZpG7m openreview]{{]}}
-
-
-
-
-
-
-=== One-Bit Quantization
-
-- *High Dimensional Statistical Estimation under Uniformly Dithered One-Bit Quantization.*  \n
-  Junren Chen, Cheng-Long Wang, Michael K. Ng, Di Wang. 
-\n /IEEE Transactions on Information Theory/, 2023. 
-\n {{[}}[https://ieeexplore.ieee.org/abstract/document/10098832 tit]{{]}}~~{{[}}[https://arxiv.org/abs/2202.13157 arxiv]{{]}}
-
-- *One-Bit Phase Retrieval: Optimal Rates and Efficient Algorithms.* 
-\n 
-Junren Chen, Ming Yuan. 
-\n 
-/IEEE Transactions on Information Theory/, 2026.
-\n {{[}}[https://ieeexplore.ieee.org/document/11516279 tit]{{]}}~~{{[}}[https://arxiv.org/abs/2405.04733 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/one-bit-phase-retrieval matlab]{{]}}~~{{[}}[../files/1bpr-slide.pdf slide]{{]}} 
-
-- *A Parameter-Free Two-Bit Covariance Estimator with Improved Operator Norm Error Rate.* 
-\n Junren Chen, Michael K. Ng. \n
-/Applied and Computational Harmonic Analysis/, 2025.
-\n {{[}}[https://www.sciencedirect.com/science/article/pii/S1063520325000284?dgcid=author acha]{{]}}~~{{[}}[https://arxiv.org/abs/2308.16059 arxiv]{{]}}~~{{[}}[../files/2-bit-covariance.zip matlab]{{]}}
-
-
-- *Robust Mean Estimation under Quantization.* 
-\n Pedro Abdalla, Junren Chen. (α–β)\n 
-/Preprint/, 2026.
-\n {{[}}[https://arxiv.org/abs/2601.07074 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/one-bit-mean matlab]{{]}}
-
- 
-- *One-Bit Clustering for Two Component Sub-Gaussian Mixture Models.* \n Junren Chen, Yun Yang. \n /Advances in Neural Information Processing Systems/ (NeurIPS), 2026.
-\n {{[}}[https://arxiv.org/abs/2606.21873 arxiv]{{]}}~~{{[}}[https://openreview.net/forum?id=Gqah1tHXsO openreview]{{]}}
-
-
-
+- {{<abbr title="Advances in Neural Information Processing Systems" aria-label="Advances in Neural Information Processing Systems">NeurIPS</abbr>}} 2026
+  \p *One-Bit Clustering for Two Component Sub-Gaussian Mixture Models.*
+  \n Junren Chen, Yun Yang.
+  \p [https://arxiv.org/abs/2606.21873 arXiv] [https://openreview.net/forum?id=Gqah1tHXsO OpenReview] [https://neurips.cc/media/PosterPDFs/NeurIPS%202026/154018.png?t=1796253714.3894398 Poster]
 
 === Information-Theoretic Limit 
+- {{<abbr title="ACM-SIAM Symposium on Discrete Algorithms" aria-label="ACM-SIAM Symposium on Discrete Algorithms">SODA</abbr>}} 2025
+  \p *Exact Thresholds for Noisy Non-Adaptive Group Testing.*
+  \n Junren Chen, Jonathan Scarlett.
+  \p [https://epubs.siam.org/doi/pdf/10.1137/1.9781611978322.159 Proceedings] [https://arxiv.org/abs/2401.04884 arXiv] [../files/soda25-grouptesting.pdf Slides]
 
- 
-- *Exact Thresholds for Noisy Non-Adaptive Group Testing.*  
-\n 
-Junren Chen, Jonathan Scarlett. 
-\n /ACM-SIAM Symposium on Discrete Algorithms/ (SODA), 2025.
-\n {{[}}[https://epubs.siam.org/doi/pdf/10.1137/1.9781611978322.159 soda]{{]}}~~{{[}}[https://arxiv.org/abs/2401.04884 arxiv]{{]}}~~{{[}}[../files/soda25-grouptesting.pdf slide]{{]}} 
+- *Preprint* 2026
+  \p *Sharp Partial Recovery Guarantees in High-Dimensional Gaussian Mixture Models with a Growing Number of Components.*
+  \n Junren Chen, Yun Yang.
+  \p [https://arxiv.org/abs/2612.33677 arXiv] [https://github.com/junrenchen58/High-Dim-GMM MATLAB]
 
+- *Preprint* 2026
+  \p *Near-Optimal Lower Bounds on One-Bit Compressed Sensing of Approximately Sparse Signals.*
+  \n Junren Chen, Arya Mazumdar, Ming {{<span class="nowrap">Yuan. (α–β)</span>}}
+  \p [https://arxiv.org/abs/2607.06750 arXiv]
 
-- *Robust Instance Optimal Phase-Only Compressed Sensing.* \n Junren Chen, Michael K. Ng, Jonathan Scarlett. (α–β) \n /Information and Inference: A Journal of the IMA/, 2026.
-\n {{[}}[https://academic.oup.com/imaiai/article-abstract/15/2/iaag014/8698132?redirectedFrom=fulltext iai]{{]}}~~{{[}}[https://arxiv.org/abs/2408.06275 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/instance-optimal-pocs matlab]{{]}}
- 
+- *Preprint* 2026
+  \p *Minimax Optimal Estimator and Improved Error Rate for the MLE in Logistic Regression with Gaussian Design.*
+  \n Junren Chen, Arya Mazumdar.
+  \p [https://arxiv.org/abs/2608.17260 arXiv] [https://github.com/junrenchen58/logistic-regression-mle-and-minimax MATLAB] [../files/gaussian-logistic.pdf Slides]
 
-- *Near-Optimal Lower Bounds on One-Bit Compressed Sensing of Approximately Sparse Signals.* \n Junren Chen, Arya Mazumdar, Ming Yuan. (α–β) \n  /Preprint/, 2026.
-\n {{[}}[https://arxiv.org/abs/2607.06750 arxiv]{{]}}
+- {{<abbr title="Information and Inference: A Journal of the IMA" aria-label="Information and Inference: A Journal of the IMA">I&amp;I</abbr>}} 2026
+  \p *Robust Instance Optimal Phase-Only Compressed Sensing.*
+  \n Junren Chen, Michael K. Ng, Jonathan {{<span class="nowrap">Scarlett. (α–β)</span>}}
+  \p [https://academic.oup.com/imaiai/article-abstract/15/2/iaag014/8698132?redirectedFrom=fulltext Journal] [https://arxiv.org/abs/2408.06275 arXiv] [https://github.com/junrenchen58/instance-optimal-pocs MATLAB]
 
+=== Numerical Linear Algebra 
+- {{<abbr title="SIAM Journal on Matrix Analysis and Applications" aria-label="SIAM Journal on Matrix Analysis and Applications">SIMAX</abbr>}} 2026
+  \p *On Subsample Size of Quantile-Based Randomized Kaczmarz.*
+  \n Jian-Feng Cai, Junren Chen, Anna Ma, Tong {{<span class="nowrap">Wu. (α–β)</span>}}
+  \p [https://epubs.siam.org/doi/10.1137/25M1785678 Journal] [https://arxiv.org/abs/2507.15185 arXiv] [https://github.com/wtree101/matlab-rk-analysis MATLAB] [../files/jmm2026.pdf Slides]
 
-- *Minimax Optimal Estimator and Improved Error Rate for the MLE in Logistic Regression with Gaussian Design.* \n 
-Junren Chen, Arya Mazumdar.  
-\n  
-/Preprint/, 2026.
-\n {{[}}[https://arxiv.org/abs/2608.17260 arxiv]{{]}}~~{{[}}[https://github.com/junrenchen58/logistic-regression-mle-and-minimax matlab]{{]}}~~{{[}}[../files/gaussian-logistic.pdf slide]{{]}}
+- *Preprint* 2026
+  \p *Quantile Randomized Kaczmarz with Logarithmic Subsample Size and Infinite-Horizon Convergence.*
+  \n Junren Chen, Jingyi Liu, Deanna Needell, Ming {{<span class="nowrap">Yuan. (α–β)</span>}}
+  \p [https://arxiv.org/abs/2612.37943 arXiv] [https://github.com/junrenchen58/Fixed-Partition-QRK MATLAB]
 
-
-
-
-=== Randomized Algorithm 
-
-- *On Subsample Size of Quantile-Based Randomized Kaczmarz.*
-\n Jian-Feng Cai, Junren Chen, Anna Ma, Tong Wu. (α–β) \n
-/SIAM Journal on Matrix Analysis and Applications/, 2026.
-\n {{[}}[https://epubs.siam.org/doi/10.1137/25M1785678 simax]{{]}}~~{{[}}[https://arxiv.org/abs/2507.15185 arxiv]{{]}}~~{{[}}[https://github.com/wtree101/matlab-rk-analysis matlab]{{]}}~~{{[}}[../files/jmm2026.pdf slide]{{]}}
-
-
-- *Quantile Randomized Kaczmarz for Streaming  Linear Systems with Massart Noise.* \n Emeric Battaglia, Jian-Feng Cai, Junren Chen, Anna Ma, Deanna Needell, Tong Wu. (α–β) \n  /Preprint/, 2026.\n {{[}}[https://arxiv.org/abs/2608.27968 arxiv]{{]}}~~{{[}}[https://github.com/wtree101/Explicit-beta-and-D-for-QRK code]{{]}}
-
-
- 
-
+- *Preprint* 2026
+  \p *Quantile Randomized Kaczmarz for Streaming  Linear Systems with Massart Noise.*
+  \n Emeric Battaglia, Jian-Feng Cai, Junren Chen, Anna Ma, Deanna Needell, Tong {{<span class="nowrap">Wu. (α–β)</span>}}
+  \p [https://arxiv.org/abs/2608.27968 arXiv] [https://github.com/wtree101/Explicit-beta-and-D-for-QRK Code]
+~~~
+{}{raw}
+</div>
+~~~

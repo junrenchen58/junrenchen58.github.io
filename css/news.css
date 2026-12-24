@@ -1,0 +1,33 @@
+/* Homepage News: jemdoc renders each date and announcement as a dt/dd pair. */
+#homepage-news dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.65em 1.5em;
+    margin: 0 0 0.7em;
+}
+
+#homepage-news dt,
+#homepage-news dd {
+    margin: 0;
+}
+
+#homepage-news dt {
+    color: var(--muted);
+    font-size: 95%;
+    white-space: nowrap;
+}
+
+#homepage-news p {
+    margin: 0;
+}
+
+@media (max-width: 640px) {
+    #homepage-news dl {
+        display: block;
+    }
+
+    #homepage-news dd + dt {
+        margin-top: 0.85em;
+    }
+}

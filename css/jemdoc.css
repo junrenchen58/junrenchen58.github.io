@@ -1,51 +1,387 @@
-/* Default css file for jemdoc. */
+/* Adobe Source Serif 4.005R variable fonts, licensed under the SIL OFL 1.1. */
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4/SourceSerif4Variable-Roman.ttf.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 600;
+    font-display: swap;
+}
 
-table#tlayout {
-    border: none;
-    border-collapse: separate;
-    background: white;
+@font-face {
+    font-family: "Source Serif 4";
+    src: url("../fonts/source-serif-4/SourceSerif4Variable-Italic.ttf.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 600;
+    font-display: swap;
+}
+
+/* Shared typography and colors for all three jemdoc pages. */
+:root {
+    --font-primary: "Source Serif 4", Georgia, "Times New Roman", serif;
+    --weight-regular: 400;
+    --weight-semibold: 600;
+
+    --page-bg: #FDFCFA;
+    --heading: #1C2838;
+    --text: #292927;
+    --link: #304B73;
+    --accent: #456B60;
+    --muted: #686865;
+    --divider: #D3D5D2;
+
+    --content-width: 78rem;
+    --gutter: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+html {
+    scrollbar-gutter: stable;
 }
 
 body {
-	background: white;
-	font-family: Georgia, serif;
-	padding-bottom: 8px;
-	margin: 0;
+    margin: 0;
+    background: var(--page-bg);
+    color: var(--text);
+    font: var(--weight-regular) 1rem/1.58 var(--font-primary);
+    font-optical-sizing: auto;
+    font-synthesis: none;
 }
 
-#layout-menu {
-	background: #f6f6f6;
-	border: 1px solid #dddddd;
-	padding-top: 0.5em;
-	padding-left: 8px;
-	padding-right: 8px;
-	font-size: 1.0em;
-	width: auto;
-	white-space: nowrap;
-    text-align: left;
-    vertical-align: top;
+b, strong, th,
+h1, h2, h3, h4, h5, h6 {
+    font-weight: var(--weight-semibold);
 }
 
-#layout-menu td {
-	background: #f4f4f4;
-    vertical-align: top;
+/* The shared header and page content use the same centered column. */
+.masthead,
+#layout-content {
+    width: min(var(--content-width), 100% - 2 * var(--gutter));
+    margin-inline: auto;
 }
 
 #layout-content {
-	padding-top: 0.0em;
-	padding-left: 1.0em;
-	padding-right: 1.0em;
+    box-sizing: border-box;
+    padding: clamp(1.4rem, 2.45vw, 2.1rem) 0 2.25rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* Titles, text and links */
+#toptitle,
+h2 {
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--divider);
+}
+
+#toptitle {
+    margin-bottom: 1.25rem;
+}
+
+/* The masthead already displays the name. Keep the Home h1 for screen readers. */
+#layout-content:has(> .imgtable) > #toptitle {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+h1, h2, h3 {
+    color: var(--heading);
+    line-height: 1.2;
+    text-wrap: balance;
+}
+
+h1 {
+    margin: 0;
+    font-size: 2rem;
+    letter-spacing: -0.015em;
+}
+
+h2 {
+    margin: 2.1rem 0 0.72rem;
+    font-size: 1.35rem;
+}
+
+#toptitle + h2,
+#biography > h2:first-child {
+    margin-top: 1.5rem;
+}
+
+h3 {
+    margin: 1.5rem 0 0.55rem;
+    color: var(--accent);
+    font-size: 1.06rem;
+}
+
+p {
+    margin: 0 0 0.8em;
+    text-wrap: pretty;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+}
+
+a:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+/* Shared navigation generated from jemdocs/MENU by scripts/mysite.conf. */
+.masthead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.35rem 1.2rem;
+    border-bottom: 1px solid var(--divider);
+    line-height: 1.35;
+}
+
+.masthead a {
+    position: relative;
+    display: block;
+    padding-block: 0.45rem;
+    text-decoration: none;
+    white-space: nowrap;
+    color: var(--text);
+    transition: color 160ms ease;
+}
+
+.masthead .site-name {
+    padding: 0;
+    color: var(--heading);
+    font-size: 1.5rem;
+    font-weight: var(--weight-semibold);
+    letter-spacing: -0.015em;
+}
+
+.masthead nav {
+    display: flex;
+    align-items: baseline;
+    gap: clamp(1.5rem, 3vw, 2.7rem);
+    font-size: 1.0625rem;
+}
+
+.masthead a:is([aria-current], :hover, :focus-visible) {
+    color: var(--accent);
+}
+
+.masthead [aria-current] {
+    font-weight: var(--weight-semibold);
+}
+
+.masthead [aria-current]::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    margin-inline: auto;
+    width: 1.6rem;
+    height: 2px;
+    background: currentColor;
+}
+
+@media (max-width: 36rem) {
+    .masthead {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.38rem;
+        padding-block: 1.15rem 0.75rem;
+    }
+
+    .masthead nav {
+        font-size: 1rem;
+        justify-content: space-between;
+        width: min(100%, 18.25rem);
+        gap: 0.6rem;
+    }
+
+    .masthead nav a {
+        padding-block: 0.7rem;
+    }
+
+    .masthead [aria-current]::after {
+        bottom: 0.25rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .masthead a {
+        transition: none;
+    }
+}
+
+#footer {
+    margin-top: 4em;
+    padding-top: 0.55em;
+    border-top: 1px solid var(--divider);
+    color: var(--muted);
+    font-size: 0.85em;
+}
+
+/* Home portrait and introduction */
+.imgtable {
+    width: 100%;
     border: none;
-    background: white;
+}
+
+.imgtable td {
+    padding: 0;
+    border: none;
     text-align: left;
     vertical-align: top;
 }
 
-#layout-menu a {
-	line-height: 1.5em;
-	margin-left: 0.5em;
+.imgtable td:first-child {
+    width: 1%;
+    padding-right: 1.25rem;
+    font-size: 0; /* Ignore the nonbreaking space jemdoc emits after the image. */
 }
 
+.imgtable img {
+    display: block;
+    border-radius: 14px;
+}
+
+.imgtable p:last-child {
+    margin-bottom: 0;
+}
+
+/* Contact details beside the homepage portrait. */
+.imgtable dl {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    column-gap: clamp(0.6em, 2vw, 1em);
+    align-items: baseline;
+    margin: 1em 0;
+    padding: 0;
+}
+
+.imgtable dt,
+.imgtable dd {
+    margin: 0;
+}
+
+.imgtable dt {
+    font-weight: var(--weight-semibold);
+}
+
+/* As on Research, clip the dot before the first link of each line. */
+.imgtable dd p {
+    --link-gap: clamp(1em, 4vw, 1.2em);
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--link-gap);
+    overflow: clip;
+    overflow-clip-margin: 3px;
+}
+
+.imgtable dd a {
+    position: relative;
+}
+
+.imgtable dd a + a::before {
+    content: "·" / "";
+    position: absolute;
+    right: 100%;
+    width: var(--link-gap);
+    color: var(--muted);
+    text-align: center;
+    pointer-events: none;
+}
+
+/* Stack contact labels and values on very narrow screens. */
+@media (max-width: 22rem) {
+    .imgtable dl {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .imgtable dd + dt {
+        margin-top: 0.45em;
+    }
+}
+
+/* Keep institution names together when there is room beside the portrait. */
+@media (min-width: 961px) {
+    .imgtable td > p:last-child a {
+        white-space: nowrap;
+    }
+}
+
+/* On tablets, let the introduction use the space below the portrait. */
+@media (max-width: 960px) {
+    .imgtable,
+    .imgtable tbody,
+    .imgtable tr,
+    .imgtable td {
+        display: block;
+    }
+
+    .imgtable td:first-child {
+        float: left;
+        width: auto;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 780px) {
+    body {
+        font-size: 15.5px;
+        line-height: 1.55;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+
+    .imgtable td:first-child {
+        float: right;
+        width: 180px;
+        max-width: 100%;
+        padding-right: 0;
+        margin-left: 1.25rem;
+    }
+
+    .imgtable img {
+        width: 100%;
+        height: auto;
+    }
+}
+
+@media (max-width: 640px) {
+    .imgtable dd p:not(:has(a)) {
+        display: block;
+        text-wrap: balance;
+    }
+
+    #biography dl:first-of-type dd > p:first-child {
+        text-wrap: pretty;
+    }
+}
+
+@media (max-width: 599px) {
+    .imgtable td:first-child {
+        float: none;
+        margin-inline: auto;
+    }
+
+    .imgtable td + td > p:first-child {
+        text-align: center;
+    }
+}
+
+/* Standard jemdoc support for other content types. */
 tt {
     background: #ffffdd;
 }
@@ -55,122 +391,9 @@ pre, tt {
 	font-family: monaco, monospace;
 }
 
-a, a > tt {
-	color: #224b8d;
-	text-decoration: none;
-}
-
-a:hover {
-	border-bottom: 1px gray dotted;
-}
-
-#layout-menu a.current:link, #layout-menu a.current:visited {
-	color: #022b6d;
-	border-bottom: 1px gray solid;
-}
-#layout-menu a:link, #layout-menu a:visited, #layout-menu a:hover {
-	color: #527bbd;
-	text-decoration: none;
-}
-#layout-menu a:hover {
-	text-decoration: none;
-}
-
-div.menu-category {
-	border-bottom: 1px solid gray;
-	margin-top: 0.8em;
-	padding-top: 0.2em;
-	padding-bottom: 0.1em;
-	font-weight: bold;
-}
-
-div.menu-item {
-	padding-left: 16px;
-	text-indent: -16px;
-}
-
-div#toptitle {
-	padding-bottom: 0.2em;
-	margin-bottom: 1.5em;
-	border-bottom: 3px double gray;
-}
-
-/* Reduce space if we begin the page with a title. */
-div#toptitle + h2, div#toptitle + h3 {
-	margin-top: -0.7em;
-}
-
-div#subtitle {
-	margin-top: 0.0em;
-	margin-bottom: 0.0em;
-	padding-top: 0em;
-	padding-bottom: 0.1em;
-}
-
-em {
-	font-style: italic;
-}
-
-strong {
-	font-weight: bold;
-}
-
-
-h1, h2, h3 {
-	color: #527bbd;
-	margin-top: 0.7em;
-	margin-bottom: 0.3em;
-	padding-bottom: 0.2em;
-	line-height: 1.0;
-	padding-top: 0.5em;
-	border-bottom: 1px solid #aaaaaa;
-}
-
-h1 {
-	font-size: 165%;
-}
-
-h2 {
-	padding-top: 0.8em;
-	font-size: 125%;
-}
-
-h2 + h3 {
-    padding-top: 0.2em;
-}
-
-h3 {
-	font-size: 110%;
-	border-bottom: none;
-}
-
-p {
-	margin-top: 0.0em;
-	margin-bottom: 0.8em;
-	padding: 0;
-	line-height: 1.3;
-}
-
 pre {
 	padding: 0;
 	margin: 0;
-}
-
-div#footer {
-	font-size: small;
-	border-top: 1px solid #c0c0c0;
-	padding-top: 0.1em;
-	margin-top: 4.0em;
-	color: #c0c0c0;
-}
-
-div#footer a {
-	color: #80a0b0;
-}
-
-div#footer-text {
-	float: left;
-	padding-bottom: 8px;
 }
 
 ul, ol, dl {
@@ -186,10 +409,6 @@ dt {
 
 dl {
 	margin-left: 20px;
-}
-
-dd {
-	color: #222222;
 }
 
 dd > *:first-child {
@@ -238,7 +457,7 @@ div.codeblock, div.infoblock {
 }
 
 div.blocktitle {
-	font-weight: bold;
+	font-weight: var(--weight-semibold);
 	color: #cd7b62;
 	margin-top: 1.2em;
 	margin-bottom: 0.1em;
@@ -296,10 +515,6 @@ span.comment, span.comment > *, span.string, span.string > * {
 	color: #606060;
 }
 
-@media print {
-	#layout-menu { display: none; }
-}
-
 #fwtitle {
 	margin: 2px;
 }
@@ -307,18 +522,6 @@ span.comment, span.comment > *, span.string, span.string > * {
 #fwtitle #toptitle {
 	padding-left: 0.5em;
 	margin-bottom: 0.5em;
-}
-
-#layout-content h1:first-child, #layout-content h2:first-child, #layout-content h3:first-child {
-	margin-top: -0.7em;
-}
-
-div#toptitle h1, #layout-content div#toptitle h1 {
-	margin-bottom: 0.0em;
-	padding-bottom: 0.1em;
-	padding-top: 0;
-	margin-top: 0.5em;
-	border-bottom: none;
 }
 
 img.eq {
@@ -353,731 +556,10 @@ table + table {
 }
 
 tr.heading {
-    font-weight: bold;
+    font-weight: var(--weight-semibold);
     border-bottom: 2px solid black;
 }
 
 img {
     border: none;
-}
-
-table.imgtable, table.imgtable td {
-    border: none;
-    text-align: left;
-}
-
-/* ==== Junren site tweaks (append at end) ==== */
-html { scroll-behavior: smooth; }
-body{
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans",
-               "Helvetica Neue", Arial, "Apple Color Emoji","Segoe UI Emoji";
-  line-height: 1.6;
-  color:#111;
-}
-#layout, .content { max-width: 840px; margin: 0 auto; padding: 0 1.2rem; }
-h1{ font-size: 2rem; margin-top: .8rem; }
-h2{ font-size: 1.35rem; margin-top: 1.6rem; border-bottom: 1px solid #eee; padding-bottom: .2rem;}
-h3{ font-size: 1.06rem; margin-top: 1.2rem; }
-a{ text-decoration: none; color:#0b3d91; } /* 近似 MidnightBlue */
-a:hover{ text-decoration: underline; }
-
-/* ===== Publications-only styling via :has() ===== */
-/* 只命中含有 arXiv / DOI / IEEE / ACM / Springer / GitHub / code 等链接的 li —— 典型为论文 */
-li:has(a[href*="arxiv.org"]),
-li:has(a[href*="doi.org"]),
-li:has(a[href*="ieeexplore.ieee.org"]),
-li:has(a[href*="acm.org"]),
-li:has(a[href*="springer"]),
-li:has(a[href*="github.com"]),
-li:has(a[href$=".zip"]),
-li:has(a[href*="code"]) {
-  margin: .75rem 0 1rem;
-  line-height: 1.55;
-}
-
-/* 让论文题目（你用 *...* 产生的 <em>）更显眼 */
-li:has(a[href*="arxiv.org"]) em,
-li:has(a[href*="doi.org"]) em,
-li:has(a[href*="ieeexplore.ieee.org"]) em,
-li:has(a[href*="acm.org"]) em,
-li:has(a[href*="springer"]) em,
-li:has(a[href*="github.com"]) em,
-li:has(a[href$=".zip"]) em,
-li:has(a[href*="code"]) em {
-  font-weight: 600;
-  font-size: 1.02rem;
-}
-
-/* 把 arXiv / paper / code 等链接渲染成“小徽章” */
-li:has(a[href*="arxiv.org"]) a,
-li:has(a[href*="doi.org"]) a,
-li:has(a[href*="ieeexplore.ieee.org"]) a,
-li:has(a[href*="acm.org"]) a,
-li:has(a[href*="springer"]) a,
-li:has(a[href*="github.com"]) a,
-li:has(a[href$=".zip"]) a,
-li:has(a[href*="code"]) a {
-  border:none;
-  background:none;
-  padding:0;
-  color:#2b3a63;       /* 稍微特别 */
-  font-weight:500;     /* 比正文略重 */
-  text-decoration:none;
-}
-/* ===== Academic Title Style C (Minimal grey underline like AoS/TIT) ===== */
-
-/* h1 不动（主页姓名继续保持默认蓝色） */
-
-h2{
-    color:#222 !important;
-    font-weight:600;
-    border-bottom:1px solid #e0e0e0 !important;  /* 与 h1 的线完全一致 */
-    margin-top:1.6rem !important;
-    padding-bottom:.20rem !important;
-}
-h3{
-  color:#333 !important;
-  font-weight:600;
-  border-bottom:none !important;               /* h3 无下划线 */
-  margin-top:1.2rem !important;
-}
-
-/* sidebar深灰 */
- 
-/* ===== Low-key sidebar to match h2/h3 grey aesthetic ===== */
-
-#layout-menu{
-    background: #f4f4f4 !important;      /* 极浅灰，而不是白或黑 */
-    border-right: 1px solid #dcdcdc !important;
-}
-
-#layout-menu a{
-    color:#444 !important;               /* 与 h3 统一的深灰文字 */
-}
-
-#layout-menu a:hover{
-    color:#000 !important;
-}
-
-#layout-menu a.current{
-    color:#000 !important;
-    border-bottom:1px solid #999 !important;   /* 和 h2 下划线灰度接近 */
-}
- 
-
-
-/* dark mode 自动适配 */
-@media (prefers-color-scheme: dark){
-  h2{
-    color:#e6e6e6 !important;
-    border-bottom:1px solid #2a2a2a !important;
-  }
-  h3{
-    color:#d0d0d0 !important;
-  }
-}
-
-/*整体更紧凑 */
-/* ===== Ultra-compact academic mode ===== */
- 
-
-/* 列表 — 也放松一档 */
-#layout-content ul,
-#layout-content ol{
-  margin: .35rem 0 .70rem !important;
-  padding-left: 2.5em;  /* Standard indentation for News, papers, and other lists. */
-}
-#layout-content li{
-  margin: .30rem 0 .45rem !important;
-  line-height: 1.45 !important;
-}
-
-/* 标题与正文间距 — 不那么急促 */
-h2{ margin-top: 1.2rem !important; }
-h3{ margin-top: .9rem !important; }
-
-h2 + p,
-h3 + p{
-  margin-top: .40rem !important;
-}
-
-/* 邮箱行内元素保持原规则 */
-#layout-content a[href^="mailto"]{
-  line-height:1.0 !important;
-}
- 
- 
-/* === 保证头像+文字顶对齐 === */
-table.imgtable td{
-    vertical-align: top !important;
-}
-
-/* === 在左列(放头像的td)右边留出间距 === */
-table.imgtable td:first-child{
-    padding-right: 1.2rem !important;  /* 可改 0.6~1.4 调节 */
-}
-
-/* 让头像表更紧凑一些 */
-table.imgtable{ border-collapse: collapse; }
-table.imgtable td{ padding: 0 .8rem 0 0; }  /* 右侧留 0.8rem 间距即可 */
-
-/* 头像在小屏自适应换行，防止挤压正文 */
-@media (max-width: 780px){
-  table.imgtable, table.imgtable tr, table.imgtable td{ display:block; width:100%; }
-  table.imgtable td{ padding:0 !important; }
-  table.imgtable img{ max-width: 180px; margin:.4rem 0 1rem auto; display:block; }
-}
-
-/* 头像统一圆角和阴影（与主页风格保持一致） */
-table.imgtable img{
-  border-radius: 14px;
-  box-shadow: 0 2px 12px rgba(0,0,0,.06);
-}
-
-
-/* === Dark mode for jemdoc (auto by system) === */
-@media (prefers-color-scheme: dark){
-  body{ background:#0f0f12; color:#e9e9ea; }
-  a{ color:#8ab4ff; }
-
-  /* 标题（你走的是 C 风格：细灰线） */
-  h2{
-    color:#e6e6e6 !important;
-    border-bottom:1px solid #2a2a2a !important;
-  }
-  h3{ color:#d0d0d0 !important; }
-
-  /* 侧栏与分隔线 */
-  #layout-menu{ background:#15161a; }
-  #layout-menu a{ color:#cfcfcf !important; }
-  #layout-menu a.current{ color:#fff !important; border-bottom:1px solid #9a9a9a !important; }
-  div#toptitle{ border-bottom:1px solid #2a2a2a !important; }
-
-  /* 代码块 & 表格 */
-  div.codeblock > div.blockcontent{ background:#121417; border:1px solid #2a2a2a; }
-  table{ border-color:#2a2a2a; }
-  td{ border-color:#2a2a2a; }
-
-  /* 论文里的小徽章/按钮（若有） */
-  .tag, .btn{ border-color:#2a2a2a; background:#17181a; color:#dcdcdc; }
-  .tag:hover, .btn:hover{ background:#1e2024; }
-}
-
-/* 背景颜色 */
-/* === Make gradient show on index too === */
-
-/* 1) 把背景放在 html（不放 body） */
-html{
-  background:
-    linear-gradient(to bottom, #fbfbfc 0%, #ffffff 100%),
-    radial-gradient(rgba(0,0,0,0.035) 1px, transparent 1.6px),
-    radial-gradient(rgba(0,0,0,0.03)  1px, transparent 1.8px) !important;
-  background-size: auto, 3px 3px, 5px 5px;
-  background-position: 0 0, 0 0, 1px 1px;
-}
- 
-/* 2) 这些容器在一些主题里会自带白底，把它们清成透明 */
-body,
-#tlayout,
-#tlayout td,
-#layout-content,
-#layout-menu,
-div#toptitle{
-  background: transparent !important;
-}
-
-/* 3) 如果你要“白纸卡片 + 灰背景”的效果，把上面的 #layout-content 透明改为白纸： */
-/*
-#layout-content{
-  background:#fff !important;
-  box-shadow:0 0 18px rgba(0,0,0,0.05);
-  padding: 1.2rem 1.6rem;
-  border-radius:8px;
-}
-#tlayout, #tlayout td, #layout-menu, div#toptitle{ background: transparent !important; }
-*/
-
-/* ===== Sidebar: low-contrast research style ===== */
-
-#layout-menu{
-    background: rgba(255,255,255,0.55) !important;  /* 半透明=与磨砂融合 */
-    backdrop-filter: blur(6px);                     /* 玻璃磨砂 sidebar */
-    border-right: 1px solid #dcdcdc !important;
-}
-
-#layout-menu a{
-    color:#444 !important;               /* 跟 h3 同风格 */
-    font-weight:500;
-}
-
-#layout-menu a:hover{
-    color:#000 !important;
-}
-
-#layout-menu a.current{
-    color:#000 !important;
-    border-bottom:1px solid #999 !important;
-}
-
-/* 链接颜色 */
-#layout-content a {
-    color: #111111 !important;        /* 极深灰 */
-    text-decoration: none;
-}
-#layout-content a:hover{
-    color:#000 !important;
-    text-decoration:underline;
-}
-
-/* ===== Sidebar S3: almost invisible, calm academic style ===== */
-
-/* 让侧栏几乎融入背景：透明底 + 极淡分隔线 */
-#layout-menu{
-  background: transparent !important;
-  border-right: 1px solid #f0f0f0 !important;   /* 极淡分割，存在感接近无 */
-  box-shadow: none !important;
-}
-
-/* 链接降饱和：正常态不抢戏，hover 才明显 */
-#layout-menu a{
-  color: #555 !important;
-  font-weight: 500;
-  text-decoration: none;
-}
-#layout-menu a:hover{
-  color: #000 !important;
-  text-decoration: underline;                    /* 交互提示，但仍然克制 */
-}
-
-/* 当前页面：轻微强调，不加底色不加背景块 */
-#layout-menu a.current{
-  color: #111 !important;
-  border-bottom: 1px solid #e6e6e6 !important;   /* 极轻下划线替代高亮 */
-}
-
-/* 间距更学术、更紧凑（可按需微调） */
-#layout-menu{
-  padding-top: .4rem !important;
-}
-#layout-menu a{ 
-  display: block; 
-  padding: .18rem .2rem .18rem 0 !important; 
-  margin: 0 !important;
-}
-
-/* 小屏时不让侧栏压缩内容：侧栏在上，依然清爽 */
-@media (max-width: 780px){
-  #layout-menu{ 
-    border-right: none !important; 
-    border-bottom: 1px solid #f0f0f0 !important; 
-    padding-bottom: .3rem !important;
-  }
-  #layout-menu a{ padding: .16rem 0 !important; }
-}
-
-/* Limit text width on the main content area */
-#layout-content{
-    max-width: 720px;     /* 你可以换 760 / 900 看喜好 */
-    margin: 0 auto;       /* 居中 */
-}
-
-
-/* h1深灰 + 细下划线，和 h2 视觉统一 */
-h1{
-    color:#222 !important;
-    font-weight:700;
-    padding-bottom:.25rem !important;
-    margin-top:1.6rem !important;
-}
-
- 
-
-#footer{
-    border-top:1px solid #f2f2f2 !important;
-}
-
-/* ==== Light Blue Background, No Frosted Glass (Overrides) ==== */
-
-/* 主题色（可自行微调） */
-:root{
-  --page-blue-bg: #EEF2F8;   /* 淡蓝页背景 */
-  --panel-white:   #EEF2F8;   /* 卡片白 */
-  --menu-blue:     #EEF2F8;   /* 侧栏淡蓝 */
-  --line-grey:     #E6EAF2;   /* 分隔线 */
-  --heading:       #222;      /* 深灰标题 */
-  --text:          #111;      /* 正文 */
-  --link:          #0B3D91;   /* 链接 */
-}
-
-/* 1) 去掉原先的多层渐变“磨砂背景”，换成纯淡蓝 */
-html, body{
-  background: var(--page-blue-bg) !important;
-  color: var(--text);
-}
-
-/* 2) 取消所有透明背景，把容器还原为白底卡片风格 */
-#tlayout,
-#tlayout td,
-#layout-content,
-#layout-menu,
-div#toptitle{
-  background: var(--panel-white) !important;
-}
-
-/* 3) 侧栏取消半透明与模糊，改为淡蓝实底 */
-#layout-menu{
-  background: var(--menu-blue) !important;
-  border-right: 1px solid var(--line-grey) !important;
-  /* 关键：禁用模糊与透明 */
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-  box-shadow: none !important;
-}
-
-/* 4) 顶部标题栏与主内容的细分隔线（更轻） */
-div#toptitle{
-  border-bottom: 1px solid var(--line-grey) !important;
-}
-
-/* 5) 主内容区域最大宽度与白底卡片（可选） */
-#layout-content{
-  max-width: 1100px;
-  margin: 0 auto;
-  background: var(--panel-white) !important;
-  /* 如不想有卡片感觉，注释掉这两行阴影与圆角 */
-  box-shadow: 0 0 18px rgba(0,0,0,0.04);
-  border-radius: 8px;
-  padding: 1.2rem 1.4rem;
-}
-
-/* 6) 标题与链接的对比度（在淡蓝背景上更清晰） */
-h1, h2, h3{
-  color: var(--heading) !important;
-  border-bottom: 1px solid var(--line-grey) !important;
-}
-a, a > tt{
-  color: var(--link) !important;
-  text-decoration: none;
-}
-a:hover{ text-decoration: underline; }
-
-/* 7) 移除你之前为“磨砂”加入的透明样式（再次兜底） */
-#layout-menu{
-  background: var(--menu-blue) !important;
-  opacity: 1 !important;
-}
-
-
-/* ===== Unified soft grey-blue background ===== */
-:root{
-  --page-blue-bg: #EEF2F8;
-}
-
-html, body,
-#tlayout,
-#tlayout td,
-#layout-content,
-#layout-menu,
-div#toptitle{
-  background: var(--page-blue-bg) !important;
-}
-
-/* sidebar 边框保持非常淡 */
-#layout-menu{
-  border-right:1px solid #e6e6e6 !important;
-}
-
-/* footer 背景也统一掉 */
-#footer{
-  background: var(--page-blue-bg) !important;
-}
-
-
-/* ===== Base light blue background ===== */
-:root{
-  --page-bg: #EEF2F8;
-  --text: #222222;
-  --title: #1A2433;      /* 深一点用于标题 */
-  --link: #2B3A63;       /* 柔和墨蓝 */
-  --menu-text: #333333;  
-  --border-lite: #D9DEE7;
-}
-
-html, body,
-#tlayout,
-#tlayout td,
-#layout-content,
-#layout-menu,
-div#toptitle,
-#footer{
-  background: var(--page-bg) !important;
-  color: var(--text) !important;
-}
-
-/* ===== headings ===== */
-h1, h2, h3{
-  color: var(--title) !important;
-  border-bottom: 1px solid var(--border-lite) !important;
-}
-h3{ border-bottom:none !important; }
-
-/* ===== links ===== */
-#layout-content a{
-  color: var(--link) !important;
-  text-decoration: none;
-}
-#layout-content a:hover{
-  color: var(--title) !important;
-  text-decoration: underline;
-}
-
-/* ===== sidebar ===== */
-#layout-menu{
-  background: transparent !important;
-  border-right: 1px solid var(--border-lite) !important;
-}
-#layout-menu a{
-  color: var(--menu-text) !important;
-}
-#layout-menu a:hover{
-  color: var(--title) !important;
-  text-decoration: underline;
-}
-#layout-menu a.current{
-  color: var(--title) !important;
-  border-bottom: 1px solid var(--border-lite) !important;
-}
-
-/* ... 前面可能已有其他样式 ... */
-
-
-/* ===== 自己的最终覆盖区 (宽度)===== */
-table#tlayout {
-    max-width: 1300px;
-    width: 100%;
-    margin: 0 auto;
-}
-
-#layout-content {
-    padding-left: 24px;
-    padding-right: 24px;
-}
-#layout-menu {
-    font-size: 0.95em;
-    background: #f8f9fa;
-    border: none;
-}
- a:hover {
-    opacity: 0.75;
-    transition: opacity .15s;
-}
-
-
-
-/* —— 去掉所有 h1 的下划线 —— */
-#layout-content h1,
-div#toptitle h1,
-h1 {
-  border-bottom: none !important;
-  padding-bottom: 0 !important;  /* 不要下划线时通常也不需要额外下内边距 */
-}
-
-/* 若仍希望 h2 保留细线，可显式保证 h2 有线 */
-#layout-content h2,
-h2 {
-  border-bottom: 1px solid var(--border-lite, #e0e0e0) !important;
-}
-
-/* —— 顶部标题栏下方的整条分隔线也去掉 —— */
-div#toptitle { border-bottom: none !important; }
-
-/* Full-width line below the top title area */
-div#toptitle {
-    border-bottom: 1px solid var(--border-lite, #d9dee7) !important;
-    padding-bottom: 0.4rem !important;
-    margin-bottom: 1.2rem !important;
-}
-
-div#toptitle h1 {
-    border-bottom: none !important;
-}
-
-/* ===== Stronger section dividers ===== */
-
-#layout-content h1,
-#layout-content h2,
-div#toptitle {
-    border-color: #B8C0CC !important;
-}
-
-/* Research-topic headings */
-#layout-content h3 {
-    color: #496A68 !important;
-    font-weight: 600 !important;
-}
-
-/* ===== Page-title double divider ===== */
-div#toptitle {
-    border-bottom: 3px double #9FA9B8 !important;
-    padding-bottom: 0.55rem !important;
-    margin-bottom: 1.25rem !important;
-}
-
-div#toptitle h1 {
-    border-bottom: none !important;
-}
-
-/* ===== Research-topic headings ===== */
-#layout-content h3 {
-    color: #74575B !important;
-    font-weight: 600 !important;
-    display: table;
-    border-bottom: 1px solid #B58C92 !important;
-    padding-bottom: 0.18rem !important;
-    margin-top: 1.15rem !important;
-    margin-bottom: 0.55rem !important;
-}
-
-
-/* h1: slightly softer double line */
-div#toptitle {
-    border-bottom: 3px double #AAB3C0 !important;
-}
-
-/* h2: stronger single line with more breathing room */
-#layout-content h2 {
-    border-bottom: 1px solid #929EAE !important;
-    padding-bottom: 0.42rem !important;
-    margin-bottom: 0.72rem !important;
-}
-
-
-/* ===== Final background color ===== */
-html,
-body,
-#tlayout,
-#tlayout td,
-#layout-content,
-#layout-menu,
-div#toptitle,
-#footer {
-    background: #faf9f6 !important;
-}
- /* ==================================================
-   Final typography: serif body + sans-serif headings (the following changes font style)
-   ================================================== */
-
-/* 正文：偏传统、适合学术主页的 serif */
-body,
-#layout-content {
-    font-family: Georgia, "Times New Roman", Times, serif !important;
-    font-size: 16px;
-    line-height: 1.58;
-    letter-spacing: 0;
-}
-
-/* 普通正文与列表 */
-#layout-content p,
-#layout-content li,
-#layout-content dd {
-    line-height: 1.58 !important;
-}
-
-/* 姓名、章节标题、research topics：现代 sans-serif */
-h1,
-h2,
-h3,
-div#toptitle,
-div#subtitle {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                 "Noto Sans", "Helvetica Neue", Arial, sans-serif !important;
-    letter-spacing: -0.01em;
-}
-
-/* 左侧菜单使用 sans-serif */
-#layout-menu,
-#layout-menu a,
-div.menu-category,
-div.menu-item {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-                 "Noto Sans", "Helvetica Neue", Arial, sans-serif !important;
-}
-
-/* 姓名 */
-div#toptitle h1 {
-    font-size: 2rem !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.025em;
-}
-
-/* 一级章节，例如 Research / Selected Papers */
-#layout-content h2 {
-    font-size: 1.35rem !important;
-    font-weight: 650 !important;
-    letter-spacing: -0.015em;
-}
-
-/* Research topic 小标题 */
-#layout-content h3 {
-    font-size: 1.06rem !important;
-    font-weight: 650 !important;
-    letter-spacing: 0;
-}
-
-/* 论文标题：保留 serif，与正文协调，但稍微突出 */
-#layout-content li em {
-    font-family: Georgia, "Times New Roman", Times, serif !important;
-    font-weight: 600;
-    line-height: 1.45;
-}
-
-/* 链接继承正文 serif；左侧菜单不受影响 */
-#layout-content a {
-    font-family: inherit;
-}
-
-/* Email、Address 等加粗标签稍微清晰一些 */
-#layout-content strong {
-    font-weight: 600;
-}
-
-/* 手机端稍微缩小正文，避免 serif 显得拥挤 */
-@media (max-width: 780px) {
-    body,
-    #layout-content {
-        font-size: 15.5px;
-        line-height: 1.55;
-    }
-
-    div#toptitle h1 {
-        font-size: 1.8rem !important;
-    }
-}
-/* ===== Unified serif typography ===== */
-
-body,
-#layout-content,
-div#toptitle h1,
-#layout-content h2,
-#layout-content h3 {
-    font-family: Georgia, "Times New Roman", Times, serif !important;
-}
-
-div#toptitle h1 {
-    font-weight: 700 !important;
-    letter-spacing: -0.015em !important;
-}
-
-#layout-content h2,
-#layout-content h3 {
-    font-weight: 600 !important;
-    letter-spacing: 0 !important;
-}
-
-#layout-content h3 {
-    color: #536D69 !important;
-    font-weight: 600 !important;
-    border-bottom: none !important;
-    padding-bottom: 0 !important;
-    display: block !important;
 }

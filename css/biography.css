@@ -1,0 +1,69 @@
+/* Each jemdoc definition pairs a date or role with its CV entry. */
+#biography dl {
+    display: grid;
+    grid-template-columns: 8.75em minmax(0, 1fr);
+    align-items: baseline;
+    gap: 0.85em 1.5em;
+    margin: 0;
+}
+
+#biography dt,
+#biography dd,
+#biography dd p {
+    margin: 0;
+    line-height: 1.45;
+    text-wrap: balance;
+}
+
+#biography dt {
+    color: var(--muted);
+    font-size: 95%;
+}
+
+#biography dt b {
+    display: block;
+    color: var(--accent);
+    font-size: 1.05em;
+}
+
+/* Each course has its own pair of paragraphs, as do entries with a host or advisor. */
+#biography dd p:nth-child(even) {
+    font-size: 95%;
+    color: var(--muted);
+}
+
+#biography dd p:nth-child(odd):not(:first-child) {
+    margin-top: 0.6em;
+}
+
+#biography .talks dl {
+    row-gap: 0.45em;
+}
+
+@media (max-width: 640px) {
+    #biography dl {
+        display: block;
+    }
+
+    #biography dd + dt {
+        margin-top: 1em;
+    }
+
+    #biography .talks dd + dt {
+        margin-top: 0.75em;
+    }
+
+    #biography dt b {
+        display: inline;
+    }
+
+    #biography dt b::after {
+        content: " ·" / "";
+        color: var(--muted);
+        font-weight: var(--weight-regular);
+    }
+
+    #biography dd a {
+        display: inline-block;
+    }
+}

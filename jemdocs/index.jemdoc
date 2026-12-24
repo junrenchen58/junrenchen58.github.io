@@ -1,4 +1,5 @@
 # jemdoc: nofooter
+# jemdoc: addcss{css/news.css}
 # jemdoc: menu{MENU}{index.html}  
 # jemdoc: title{Junren Chen's Homepage}
 =Junren Chen
@@ -7,27 +8,43 @@
 {}{img_left}{imgs/sd-junren-july.jpg}{Junren Chen}{278}{362}{}
 Founder’s Postdoctoral Fellow \n
 [https://stat.columbia.edu/ Department of Statistics]\n
-[https://www.columbia.edu/ Columbia University]\n
-\n
-*Contact*: ~[mailto:jc6315@columbia.edu jc6315@columbia.edu]\n
-*Address*: 1255 Amsterdam Ave., New York, NY 10027\n
-*Office*: SSW Room 931
-\n\n
-Hello, welcome to my homepage. I am currently a Founder’s Postdoctoral Research Scientist at [https://stat.columbia.edu/ Department of Statistics], [https://www.columbia.edu/ Columbia University]. I am broadly interested in high-dimensional statistics, nonconvex optimization, mathematics of data, signal processing, machine learning, numerical linear algebra, and related areas. 
+[https://www.columbia.edu/ Columbia University]
 
-Previously, I was a Novikov Postdoctoral Fellow [https://www-math.umd.edu/ in Mathematics] at [https://umd.edu/ University of Maryland, College Park]. Even before that, I received my PhD from the [https://hkumath.hku.hk/web/index.php Mathematics Department] at the [https://www.hku.hk/en University of Hong Kong], and got my BSc in Mathematics from Sun Yat-sen University. 
+: {Email:} [mailto:jc6315@columbia.edu jc6315@{{<wbr />}}columbia.edu]
+: {Links:} [https://scholar.google.com/citations?user=pw3tOroAAAAJ&hl=en Google Scholar]
+  [https://openreview.net/profile?id=%7EJunren_Chen1 OpenReview]
+  [https://orcid.org/0000-0003-3606-9598 ORCID]
+  [https://github.com/junrenchen58 GitHub]
+  [https://www.linkedin.com/in/junren-chen-lucky/ LinkedIn]
+: {Address:} 1255 Amsterdam Avenue, New York, NY 10027
+: {Office:} School of Social Work, Room 931
+
+Hello, welcome to my homepage. I am currently a [https://stat.columbia.edu/founders-postdoctoral-fellowship/ Founder’s Postdoctoral Research Scientist] at [https://stat.columbia.edu/ Department of Statistics], [https://www.columbia.edu/ Columbia University]. I am broadly interested in high-dimensional statistics, nonconvex optimization, mathematics of data, signal processing, machine learning, numerical linear algebra, and related areas. 
+
+Previously, I was a [https://www-math.umd.edu/about-us/novikov-postdoctoral-program.html Novikov Postdoctoral Fellow] in [https://www-math.umd.edu/ Mathematics] at [https://umd.edu/ University of Maryland, College Park]. Even before that, I received my PhD from the [https://hkumath.hku.hk/web/index.php Mathematics Department] at [https://www.hku.hk/en The University of Hong Kong], and got my BSc in [https://math.sysu.edu.cn/ Mathematics] from [https://www.sysu.edu.cn/sysuen/ Sun Yat-sen University]. 
 ~~~
 
 
 == News
 
-- *(Nov 2026)* I will present [https://arxiv.org/abs/2510.16965 nonlinear tensor regression] at [https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89380 MDS26] and [https://arxiv.org/abs/2609.02120 instance optimal sparse recovery] at [https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89424 IS26]. 
+~~~
+{}{raw}
+<div id="homepage-news">
+~~~
 
-- *(Nov 2026)* Posted a [https://arxiv.org/abs/2611.06784 preprint] about computational imaging. 
+: {Dec 2026} Posted [https://arxiv.org/abs/2612.37943 Quantile Randomized Kaczmarz with Logarithmic Subsample Size and Infinite-Horizon Convergence] on arXiv. Joint work with Jingyi Liu, [https://www.math.ucla.edu/~deanna/ Deanna Needell] and [https://www.columbia.edu/~my2550/ Ming Yuan].
+: {Dec 2026} Posted [https://arxiv.org/abs/2612.33677 Sharp Partial Recovery Guarantees in High-Dimensional Gaussian Mixture Models with a Growing Number of Components] on arXiv. Joint work with [https://sites.google.com/site/yunyangstat/ Yun Yang].
+: {Dec 2026} Attended [https://neurips.cc/ NeurIPS 2026] in Atlanta right after a short visit to Georgia Tech (thanks to [https://hmzhou.math.gatech.edu/ Haomin Zhou] for the hospitality).
+: {Dec 2026} Posted [https://arxiv.org/abs/2612.14341 Minimax Optimal Coherent Imaging via Preconditioned Gradient Descent] on arXiv. Joint work with Hanyu Yang, [https://songice.github.io/ Songbin Liu], [https://sites.google.com/site/shirinjalali/home Shirin Jalali] and [https://sites.google.com/site/malekiarian/ Arian Maleki].
+: {Nov 2026} I will present [https://arxiv.org/abs/2510.16965 Nonlinear Tensor Regression] at [https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89380 MDS26] and [https://arxiv.org/abs/2609.02120 Instance Optimal Sparse Recovery] at [https://meetings.siam.org/sess/dsp_programsess.cfm?SESSIONCODE=89424 IS26].
+: {Nov 2026} Posted [https://arxiv.org/abs/2611.06784 Fundamental Limits of Coherent Imaging in The Presence of Atmospheric Turbulence] on arXiv. Joint work with [https://songice.github.io/ Songbin Liu], Hanyu Yang and [https://sites.google.com/site/malekiarian/ Arian Maleki].
+: {Oct 2026} Our paper [https://arxiv.org/abs/2407.04951 Optimal Quantized Compressed Sensing via Projected Gradient Descent] has been accepted to [https://www.sciencedirect.com/science/article/pii/S1063520326000941 Applied and Computational Harmonic Analysis]!
+: {Sep 2026} Our papers, [https://arxiv.org/abs/2606.21873 One-Bit Clustering for Two Component Sub-Gaussian Mixture Models] and [https://arxiv.org/abs/2606.21683 Finite-Sample Performance of Gradient Descent in Logistic Regression with Gaussian Design], have been accepted to NeurIPS 2026!
 
-- *(Oct 2026)* Our paper on [https://arxiv.org/abs/2407.04951 optimal quantized compressed sensing] has been accepted to [https://www.sciencedirect.com/science/article/pii/S1063520326000941 Applied and Computational Harmonic Analysis].
-
-- *(Sep 2026)* Two papers, [https://arxiv.org/abs/2606.21873 one-bit clustering] and [https://arxiv.org/abs/2606.21683 logistic regression], have been accepted to NeurIPS 2026.
+~~~
+{}{raw}
+</div>
+~~~
  
 
 
